@@ -20,6 +20,14 @@ export class AgoraService {
     this.requestManager.setPath('AGORA_SERVICE');
     return this.requestManager.get(endpoint);
   }
+  /**
+   * Realiza una petición GET al API Administrativa Amazon.
+   * El path base está definido en los environments como ADMINISTRATIVA_AMAZON_API
+   */
+  getAdministrativaAmazon(endpoint: string) {
+    this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
+    return this.requestManager.get(endpoint);
+  }
   post(endpoint: string, element: any) {
     this.requestManager.setPath('AGORA_SERVICE');
     return this.requestManager.post(endpoint, element);
