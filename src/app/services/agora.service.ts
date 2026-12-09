@@ -8,36 +8,32 @@ const httpOptions = {
     }),
 }
 
+/**
+ * Servicio para el API Administrativa Amazon.
+ * El path base está definido en los environments como ADMINISTRATIVA_AMAZON_API.
+ */
 @Injectable({
   providedIn: 'root',
 })
 export class AgoraService {
 
   constructor(private requestManager: RequestManager) {
-    this.requestManager.setPath('AGORA_SERVICE');
+    this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
   }
   get(endpoint: string) {
-    this.requestManager.setPath('AGORA_SERVICE');
-    return this.requestManager.get(endpoint);
-  }
-  /**
-   * Realiza una petición GET al API Administrativa Amazon.
-   * El path base está definido en los environments como ADMINISTRATIVA_AMAZON_API
-   */
-  getAdministrativaAmazon(endpoint: string) {
     this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
     return this.requestManager.get(endpoint);
   }
   post(endpoint: string, element: any) {
-    this.requestManager.setPath('AGORA_SERVICE');
+    this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
     return this.requestManager.post(endpoint, element);
   }
   put(endpoint: string, element: { Id: any; }) {
-    this.requestManager.setPath('AGORA_SERVICE');
+    this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
     return this.requestManager.put(endpoint, element);
   }
   delete(endpoint: string, element: { Id: any; }) {
-    this.requestManager.setPath('AGORA_SERVICE');
+    this.requestManager.setPath('ADMINISTRATIVA_AMAZON_API');
     return this.requestManager.delete(endpoint, element.Id);
   }
 }
