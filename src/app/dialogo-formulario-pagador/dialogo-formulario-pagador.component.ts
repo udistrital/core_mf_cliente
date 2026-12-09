@@ -48,6 +48,12 @@ import Swal from 'sweetalert2';
 })
 export class DialogoFormularioPagadorComponent implements OnInit, OnDestroy, AfterViewInit {
 
+  /** Abreviaturas del catálogo DIAN que corresponden a tipos de vía (Tipo = 1) */
+  private static readonly VIAS_DIAN: Set<string> = new Set([
+    'AVIAL', 'AUT', 'AV', 'AC', 'AK', 'BLV', 'CL', 'CLJ', 'CN', 'CR', 'CRT',
+    'CIR', 'CRV', 'DG', 'KM', 'SD', 'SEC', 'TV', 'VRD'
+  ]);
+
   revisionForm!: FormGroup;
   datosPagador!: DatosPagador;
   datosPagadorOriginal: DatosPagador | null = null;
@@ -195,11 +201,20 @@ export class DialogoFormularioPagadorComponent implements OnInit, OnDestroy, Aft
     this.setLoading(true);
     
     this.suscripciones.push(
-      this.agoraService.get('parametro_nomenclatura_dian?limit=110&offset=0')
+      this.agoraService.getAdministrativaAmazon('parametro_nomenclatura_dian?limit=110&offset=0')
         .pipe(finalize(() => this.setLoading(false)))
         .subscribe(
-          grupo => {
-            this.parametros_nomenclatura_dian = grupo['Data'];
+          respuesta => {
+            const lista: any[] = Array.isArray(respuesta)
+              ? respuesta
+              : (respuesta?.['Data'] ?? []);
+
+            this.parametros_nomenclatura_dian = lista.map(elemento => ({
+              ...elemento,
+              Id: elemento.Id ?? elemento.IdNomenclatura,
+              // Si el servicio no envía Tipo, se clasifica con el catálogo DIAN de vías
+              Tipo: elemento.Tipo ?? (DialogoFormularioPagadorComponent.VIAS_DIAN.has(elemento.Abreviatura) ? 1 : 0)
+            }));
             
             // Filtrar vías e interiores
             this.vias = this.parametros_nomenclatura_dian
